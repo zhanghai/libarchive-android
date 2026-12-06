@@ -146,6 +146,7 @@ configure_liblzma()
 add_library(lzma STATIC
         # Makefile.am
         src/main/jni/external/xz/src/common/tuklib_physmem.c
+        src/main/jni/external/xz/src/common/tuklib_cgroup.c
         src/main/jni/external/xz/src/common/tuklib_cpucores.c
         # common/Makefile.inc
         src/main/jni/external/xz/src/liblzma/common/common.c
@@ -264,8 +265,10 @@ target_compile_options(lzma
         -Wmissing-prototypes
         -Wmissing-declarations
         -Wredundant-decls
+        -Wimplicit-fallthrough
         -Wc99-compat
         -Wc11-extensions
+        -Wc2x-compat
         -Wc2x-extensions
         -Warray-bounds-pointer-arithmetic
         -Wassign-enum
@@ -296,7 +299,7 @@ target_include_directories(lzma
 target_link_options(lzma
         PRIVATE
         -no-undefined
-        -version-info 10:99:5)
+        -version-info 13:5:8)
 
 # https://android.googlesource.com/platform/external/lz4/+/main/lib/Android.bp
 add_library(lz4 STATIC
